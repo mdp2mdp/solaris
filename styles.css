@@ -62,6 +62,8 @@ details[open] summary::before { content: "▾"; }
 .grid i { font-style: normal; font-size: 11px; text-align: center; border-radius: 5px; padding: 3px 0; border: 2px solid transparent; }
 .grid .past { color: var(--muted); background: var(--line); }
 .grid .out { opacity: .3; }
+.grid .free { background: var(--info); color: var(--bg); font-weight: 800; }
+.k.free { background: var(--info); }
 .grid .w { background: var(--accent); color: var(--on-accent); font-weight: 800; }
 .grid .w-ok { background: var(--ok); color: var(--bg); font-weight: 800; }
 .grid .today { border-color: var(--text); font-weight: 800; }

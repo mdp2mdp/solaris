@@ -7,8 +7,12 @@ const s = L.summary(settings, payments, '2026-12-11');
 
 assert.strictEqual(payments.length, 13);
 assert.strictEqual(s.mismatch, 0, 'платежи + залог = 600 000');
-assert.strictEqual(s.days, 365);
+assert.strictEqual(s.days, 369); // 4 бесплатных + 365 платных
+assert.strictEqual(s.passed, 4);
+assert.strictEqual(s.paidStart, '2026-12-11');
 assert.strictEqual(s.end, '2027-12-11');
+assert.strictEqual(Math.round(s.perDay), 1644);
+assert.strictEqual(s.paidUntil, '2027-01-10');
 assert.strictEqual(s.paid, 50000);
 assert.strictEqual(s.toPay, 520000);
 assert.strictEqual(s.next.amount, 14795);

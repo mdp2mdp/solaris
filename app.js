@@ -125,7 +125,7 @@
       let cells = '<i class="empty"></i>'.repeat(offset);
       for (let n = 1; n <= count; n++) {
         const d = L.toDay(first) + n - 1;
-        const cls = [d < from || d > to ? 'out' : d < today ? 'past' : '', windows[d] || '', d === today ? 'today' : ''].join(' ');
+        const cls = [d < from || d > to ? 'out' : d < from + s.free ? 'free' : d < today ? 'past' : '', windows[d] || '', d === today ? 'today' : ''].join(' ');
         const dayNo = d >= from && d <= to ? ` · день ${d - from} из ${s.days}` : '';
         cells += `<i class="${cls}" title="${dLong(L.toStr(d))}${dayNo}">${n}</i>`;
       }
@@ -142,9 +142,10 @@
       </div>
       <div class="bar"><i class="fill-accent" style="width:${(s.passed / s.days) * 100}%"></i></div>
       <p class="muted">${dLong(s.start)} — ${dLong(s.end)}</p>
+      ${s.free ? `<p class="muted">Первые ${s.free} ${daysWord(s.free)} (${dShort(s.start)} – ${dShort(L.addDays(s.paidStart, -1))}) — бесплатно, на подготовку машины. Платный год начинается ${dLong(s.paidStart)}.</p>` : ''}
       <p>${note}</p>
       <details><summary>Календарь на весь срок</summary>
-        <p class="legend"><span class="k accent"></span>окно оплаты <span class="k ok"></span>оплаченное окно <span class="k ring"></span>сегодня</p>
+        <p class="legend"><span class="k accent"></span>окно оплаты <span class="k ok"></span>оплаченное окно <span class="k ring"></span>сегодня <span class="k free"></span>бесплатные дни</p>
         <div class="months">${months}</div>
       </details>
     </section>`;
@@ -318,8 +319,9 @@
       return ask('Условия договора',
         input('total', 'Сумма договора, ₽', 'number', c.total, 'required min="1" step="1"')
         + input('deposit', 'Залог, ₽', 'number', c.deposit, 'required min="0" step="1"')
-        + input('start_date', 'Начало отсчёта', 'date', c.start_date),
-        'Сохранить', (v) => store.saveSettings({ total: Number(v.total), deposit: Number(v.deposit), start_date: v.start_date }));
+        + input('start_date', 'Начало отсчёта', 'date', c.start_date)
+        + input('free_days', 'Бесплатных дней в начале', 'number', c.free_days ?? 0, 'required min="0" step="1"'),
+        'Сохранить', (v) => store.saveSettings({ total: Number(v.total), deposit: Number(v.deposit), start_date: v.start_date, free_days: Number(v.free_days) }));
     }
   });
 

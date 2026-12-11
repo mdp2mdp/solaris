@@ -29,18 +29,22 @@
     const list = sortPayments(payments);
     const sum = (f) => list.filter(f).reduce((a, p) => a + p.amount, 0);
     const { total, deposit, start_date: start } = settings;
-    const end = addMonths(start, 12);
+    // Отсчёт идёт с start, но первые free дней бесплатные: платный год начинается после них
+    const free = settings.free_days || 0;
+    const paidStart = addDays(start, free);
+    const end = addMonths(paidStart, 12);
     const days = diff(end, start);
+    const paidTotal = diff(end, paidStart);
     const passed = Math.min(days, Math.max(0, diff(now, start)));
     const paid = sum((p) => p.status === 'confirmed');
     const sent = sum((p) => p.status === 'sent');
     const planned = sum(() => true);
-    const perDay = total / days;
-    const paidDays = Math.min(days, Math.floor(paid / perDay));
+    const perDay = total / paidTotal;
+    const paidDays = Math.min(paidTotal, Math.floor(paid / perDay));
     return {
-      list, total, deposit, start, end, days, passed, left: days - passed,
+      list, total, deposit, start, free, paidStart, end, days, passed, left: days - passed,
       paid, sent, perDay, paidDays,
-      paidUntil: addDays(start, paidDays),
+      paidUntil: addDays(paidStart, paidDays),
       toPay: Math.max(0, total - deposit - paid),
       paidCount: list.filter((p) => p.status === 'confirmed').length,
       mismatch: planned + deposit - total, // 0 — график сходится с суммой договора
@@ -52,11 +56,12 @@
   // Начальный график: аванс 11.12, дни 11–19 декабря, затем окна 20–25 числа по ноябрь.
   // Залог не переводится: на него меньше последний платёж.
   function seed() {
-    const settings = { total: 600000, deposit: 30000, start_date: '2026-12-11' };
-    const daysSum = Math.round((settings.total / 365) * diff('2026-12-20', settings.start_date));
+    const settings = { total: 600000, deposit: 30000, start_date: '2026-12-07', free_days: 4 };
+    const paidStart = addDays(settings.start_date, settings.free_days);
+    const daysSum = Math.round((settings.total / 365) * diff('2026-12-20', paidStart));
     const row = (values) => ({ label: '', status: 'pending', sent_at: null, confirmed_at: null, buyer_note: '', seller_note: '', ...values });
     const payments = [
-      row({ label: 'Декабрь – январь', window_from: '2026-12-11', window_to: '2026-12-11', amount: 50000, status: 'confirmed', sent_at: '2026-12-11', confirmed_at: '2026-12-11' }),
+      row({ label: 'Декабрь – январь', window_from: paidStart, window_to: paidStart, amount: 50000, status: 'confirmed', sent_at: paidStart, confirmed_at: paidStart }),
       row({ label: 'За 11–19 декабря', window_from: '2026-12-20', window_to: '2026-12-25', amount: daysSum, seller_note: '9 дней по 1 643,84 ₽' }),
     ];
     for (let i = 0; i < 11; i++) {

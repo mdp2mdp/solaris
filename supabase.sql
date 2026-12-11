@@ -11,7 +11,8 @@ create table public.settings (
   id         int primary key default 1 check (id = 1),
   total      int not null check (total > 0),
   deposit    int not null check (deposit >= 0),
-  start_date date not null
+  start_date date not null,
+  free_days  int not null default 0 check (free_days >= 0)
 );
 
 create table public.payments (
@@ -159,7 +160,7 @@ begin
 end $$;
 
 -- Начальные данные (до включения истории)
-insert into public.settings (total, deposit, start_date) values (600000, 30000, '2026-12-11');
+insert into public.settings (total, deposit, start_date, free_days) values (600000, 30000, '2026-12-07', 4);
 
 insert into public.payments (label, window_from, window_to, amount, status, sent_at, confirmed_at, seller_note) values
   ('Декабрь – январь', '2026-12-11', '2026-12-11', 50000, 'confirmed', '2026-12-11', '2026-12-11', ''),

@@ -3,7 +3,7 @@
   const L = window.Logic;
 
   function demoStore() {
-    const KEY = 'solaris-demo-v2';
+    const KEY = 'solaris-demo-v3';
     let db;
     try { db = JSON.parse(localStorage.getItem(KEY)); } catch (_) { db = null; }
     if (!db) db = { ...L.seed(), events: [] };
@@ -89,7 +89,7 @@
       async signOut() { await sb.auth.signOut(); },
       async load() {
         const [settings, payments, events] = await Promise.all([
-          run(sb.from('settings').select('total,deposit,start_date').eq('id', 1).single()),
+          run(sb.from('settings').select('total,deposit,start_date,free_days').eq('id', 1).single()),
           run(sb.from('payments').select('*')),
           run(sb.from('events').select('at,actor,text').order('at', { ascending: false }).limit(50)),
         ]);
