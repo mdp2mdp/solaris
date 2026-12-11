@@ -78,13 +78,13 @@
         const me = await run(sb.from('members').select('role,name').eq('email', email).maybeSingle());
         if (!me) {
           await sb.auth.signOut();
-          throw new Error('Этой почты нет в списке участников (таблица members).');
+          throw new Error('Этого логина нет в списке участников (таблица members).');
         }
         return me;
       },
       async signIn(email, password) {
         const { error } = await sb.auth.signInWithPassword({ email, password });
-        if (error) throw new Error('Не получилось войти. Проверьте почту и пароль.');
+        if (error) throw new Error('Не получилось войти. Проверьте логин и пароль.');
       },
       async signOut() { await sb.auth.signOut(); },
       async load() {

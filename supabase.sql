@@ -178,7 +178,7 @@ create trigger payments_log after insert or update or delete on public.payments
 create trigger settings_log after update on public.settings
   for each row execute function public.log_settings();
 
--- ЗАМЕНИТЕ почты на настоящие (маленькими буквами)
+-- Логины для входа: часть до @
 insert into public.members (email, role, name) values
-  ('yusup@example.com',    'seller', 'Юсуп'),
-  ('timur@example.com',    'buyer',  'Тимур');
+  ('mdp2@solaris.local',    'seller', 'Юсуп'),
+  ('timur@solaris.local',    'buyer',  'Тимур');

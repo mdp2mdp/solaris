@@ -6,8 +6,8 @@
 ## 1. База в Supabase (общая для двоих)
 
 1. Зайдите на https://supabase.com → **New project**. Придумайте пароль базы и сохраните его.
-2. **SQL Editor → New query**: вставьте всё из `supabase.sql`, в самом низу замените две почты на свою и Тимура, нажмите **Run**.
-3. **Authentication → Users → Add user → Create new user**: создайте два пользователя с теми же почтами, включите **Auto Confirm User**. Тимуру передайте его пароль лично.
+2. **SQL Editor → New query**: вставьте всё из `supabase.sql`, в самом низу проверьте логины участников, нажмите **Run**.
+3. **Authentication → Users → Add user → Create new user**: создайте пользователей mdp2@solaris.local и timur@solaris.local (на сайте входят по части до @; пароль не короче 6 знаков), включите **Auto Confirm User**. Тимуру передайте его пароль лично.
 4. **Authentication → Sign In / Providers**: выключите **Allow new users to sign up**.
 5. **Project Settings → API (API Keys)**: скопируйте **Project URL** и ключ **anon** (или **publishable**) в `config.js`.
 

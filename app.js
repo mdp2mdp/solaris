@@ -208,7 +208,7 @@
   function renderLogin() {
     app.innerHTML = `<form class="card login" id="login">
       <h1>Solaris — рассрочка</h1>
-      <label>Почта<input name="email" type="email" autocomplete="username" required></label>
+      <label>Логин<input name="login" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
       <label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
       <p class="alert" hidden></p>
       <button class="btn primary">Войти</button>
@@ -218,7 +218,9 @@
       const f = e.target, error = f.querySelector('.alert');
       error.hidden = true;
       try {
-        await store.signIn(f.email.value.trim(), f.password.value);
+        const login = f.login.value.trim().toLowerCase();
+        // Supabase входит по почте, поэтому к логину добавляется служебный домен
+        await store.signIn(login.includes('@') ? login : login + '@solaris.local', f.password.value);
         await refresh();
       } catch (err) { error.textContent = err.message; error.hidden = false; }
     });
